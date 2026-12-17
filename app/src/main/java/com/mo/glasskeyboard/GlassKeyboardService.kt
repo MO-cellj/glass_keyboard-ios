@@ -7,16 +7,21 @@ import android.graphics.Shader
 import android.graphics.drawable.GradientDrawable
 import android.inputmethodservice.InputMethodService
 import android.os.Build
+import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.Toast
 
 class GlassKeyboardService : InputMethodService() {
 
     private var rootView: View? = null
+    private var panelContainer: FrameLayout? = null
     private var currentTheme: String = "gboard"
     private var isDarkMode: Boolean = true
     private var glassAlpha: Int = 180
@@ -35,6 +40,19 @@ class GlassKeyboardService : InputMethodService() {
         "z", "x", "c", "v", "b", "n", "m"
     )
 
+    private val emojiList = listOf(
+        "😀", "😂", "😍", "🥰", "😎", "🤩", "😭", "😡", "👍", "👎",
+        "👏", "🙏", "🔥", "❤️", "✨", "🎉", "💯", "🤔", "😴", "🥳",
+        "📱", "💻", "🌙", "☀️", "⚡", "🎯", "✅", "❌", "💬", "🚀"
+    )
+
+    private val symbolList = listOf(
+        "1", "2", "3", "4", "5", "6", "7", "8", "9", "0",
+        "@", "#", "$", "%", "&", "*", "-", "+", "=", "/",
+        "(", ")", "!", "?", ":", ";", "'", "\"", ",", ".",
+        "~", "^", "_", "{", "}", "[", "]", "<", ">", "|", "\\"
+    )
+
     private fun loadSavedPrefs() {
         val prefs = getSharedPreferences("glass_keyboard_prefs", Context.MODE_PRIVATE)
         currentTheme = prefs.getString("theme", "gboard") ?: "gboard"
@@ -46,17 +64,41 @@ class GlassKeyboardService : InputMethodService() {
 
     override fun onCreateInputView(): View {
         loadSavedPrefs()
-        val view = layoutInflater.inflate(R.layout.keyboard_view, null)
-        rootView = view
-        setupKeys(view)
-        applyLanguage(view)
-        applyGlassTheme(view)
-        return view
+        val baseView = layoutInflater.inflate(R.layout.keyboard_view, null)
+        val wrapper = FrameLayout(this)
+        wrapper.addView(
+            baseView,
+            FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        )
+
+        val overlay = FrameLayout(this).apply {
+            visibility = View.GONE
+            setBackgroundColor(Color.parseColor("#CC0F172A"))
+        }
+        wrapper.addView(
+            overlay,
+            FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        )
+
+        rootView = baseView
+        panelContainer = overlay
+
+        setupKeys(baseView)
+        applyLanguage(baseView)
+        applyGlassTheme(baseView)
+        return wrapper
     }
 
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
         loadSavedPrefs()
+        panelContainer?.visibility = View.GONE
         applyLanguage(rootView)
         applyGlassTheme(rootView)
     }
@@ -98,10 +140,10 @@ class GlassKeyboardService : InputMethodService() {
                             ).show()
                         }
                         R.id.key_emoji -> child.setOnClickListener {
-                            Toast.makeText(this, "قائمة الإيموجي قيد الربط", Toast.LENGTH_SHORT).show()
+                            toggleQuickPanel(emojiList, "إغلاق الإيموجي")
                         }
                         R.id.key_symbols -> child.setOnClickListener {
-                            Toast.makeText(this, "لوحة الرموز قيد الربط", Toast.LENGTH_SHORT).show()
+                            toggleQuickPanel(symbolList, "إغلاق الرموز")
                         }
                         else -> {
                             val label = child.text?.toString()
@@ -117,6 +159,78 @@ class GlassKeyboardService : InputMethodService() {
                 }
             }
         }
+    }
+
+    private fun toggleQuickPanel(items: List<String>, closeLabel: String) {
+        val overlay = panelContainer ?: return
+        if (overlay.visibility == View.VISIBLE) {
+            overlay.visibility = View.GONE
+            overlay.removeAllViews()
+            return
+        }
+
+        overlay.removeAllViews()
+        overlay.visibility = View.VISIBLE
+
+        val mainCol = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dpToPx(8f).toInt(), dpToPx(8f).toInt(), dpToPx(8f).toInt(), dpToPx(8f).toInt())
+        }
+
+        val closeBtn = Button(this).apply {
+            text = closeLabel
+            setTextColor(Color.WHITE)
+            setBackgroundColor(Color.parseColor("#33FFFFFF"))
+            setOnClickListener {
+                overlay.visibility = View.GONE
+                overlay.removeAllViews()
+            }
+        }
+        mainCol.addView(
+            closeBtn,
+            LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                dpToPx(38f).toInt()
+            ).apply { bottomMargin = dpToPx(6f).toInt() }
+        )
+
+        val scroll = ScrollView(this)
+        val gridCol = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+        }
+
+        val perRow = 6
+        var idx = 0
+        while (idx < items.size) {
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER
+            }
+            for (c in 0 until perRow) {
+                if (idx >= items.size) break
+                val token = items[idx++]
+                val btn = Button(this).apply {
+                    text = token
+                    textSize = 16f
+                    setTextColor(Color.WHITE)
+                    setBackgroundColor(Color.parseColor("#26FFFFFF"))
+                    setOnClickListener {
+                        currentInputConnection?.commitText(token, 1)
+                    }
+                }
+                row.addView(
+                    btn,
+                    LinearLayout.LayoutParams(0, dpToPx(42f).toInt(), 1f).apply {
+                        setMargins(dpToPx(3f).toInt(), dpToPx(3f).toInt(), dpToPx(3f).toInt(), dpToPx(3f).toInt())
+                    }
+                )
+            }
+            gridCol.addView(row)
+        }
+
+        scroll.addView(gridCol)
+        mainCol.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        overlay.addView(mainCol, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
     }
 
     private fun applyLanguage(view: View?) {

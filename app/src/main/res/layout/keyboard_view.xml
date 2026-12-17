@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/keyboard_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/glass_board_bg"
+    android:orientation="vertical"
+    android:paddingHorizontal="4dp"
+    android:paddingTop="6dp"
+    android:paddingBottom="8dp"
+    android:layoutDirection="rtl">
+
+    <!-- شريط الأدوات العلوي -->
+    <LinearLayout
+        android:id="@+id/toolbar_row"
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="4dp"
+        android:layout_marginBottom="4dp">
+
+        <ImageButton
+            android:id="@+id/btn_voice_top"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:contentDescription="تسجيل الصوت"
+            android:src="@android:drawable/ic_btn_speak_now" />
+
+        <ImageButton
+            android:id="@+id/btn_clipboard"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:contentDescription="الحافظة"
+            android:src="@android:drawable/ic_menu_edit" />
+
+        <ImageButton
+            android:id="@+id/btn_floating_toggle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:contentDescription="النافذة العائمة"
+            android:src="@android:drawable/ic_menu_manage" />
+
+        <TextView
+            android:id="@+id/btn_gif"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="GIF"
+            android:textColor="#CCFFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btn_sticker_top"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:contentDescription="ملصقات"
+            android:src="@android:drawable/ic_menu_gallery" />
+
+        <ImageButton
+            android:id="@+id/btn_more_tools"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:contentDescription="المزيد"
+            android:src="@android:drawable/ic_menu_more" />
+    </LinearLayout>
+
+    <!-- صف الأرقام -->
+    <LinearLayout
+        android:id="@+id/number_row"
+        android:layout_width="match_parent"
+        android:layout_height="38dp"
+        android:orientation="horizontal"
+        android:layout_marginBottom="4dp">
+
+        <Button style="@style/GlassNumKey" android:text="١" />
+        <Button style="@style/GlassNumKey" android:text="٢" />
+        <Button style="@style/GlassNumKey" android:text="٣" />
+        <Button style="@style/GlassNumKey" android:text="٤" />
+        <Button style="@style/GlassNumKey" android:text="٥" />
+        <Button style="@style/GlassNumKey" android:text="٦" />
+        <Button style="@style/GlassNumKey" android:text="٧" />
+        <Button style="@style/GlassNumKey" android:text="٨" />
+        <Button style="@style/GlassNumKey" android:text="٩" />
+        <Button style="@style/GlassNumKey" android:text="٠" />
+        <Button android:id="@+id/key_num_dot" style="@style/GlassNumKey" android:text="." />
+    </LinearLayout>
+
+    <!-- الصف الأول من الحروف العربية (ترتيب Gboard) -->
+    <LinearLayout
+        android:id="@+id/row_1"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:orientation="horizontal"
+        android:layout_marginBottom="5dp">
+
+        <Button style="@style/GlassCharKey" android:text="ج" />
+        <Button style="@style/GlassCharKey" android:text="ح" />
+        <Button style="@style/GlassCharKey" android:text="خ" />
+        <Button style="@style/GlassCharKey" android:text="ه" />
+        <Button style="@style/GlassCharKey" android:text="ع" />
+        <Button style="@style/GlassCharKey" android:text="غ" />
+        <Button style="@style/GlassCharKey" android:text="ف" />
+        <Button style="@style/GlassCharKey" android:text="ق" />
+        <Button style="@style/GlassCharKey" android:text="ث" />
+        <Button style="@style/GlassCharKey" android:text="ص" />
+        <Button style="@style/GlassCharKey" android:text="ض" />
+    </LinearLayout>
+
+    <!-- الصف الثاني من الحروف العربية (ترتيب Gboard) -->
+    <LinearLayout
+        android:id="@+id/row_2"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:orientation="horizontal"
+        android:layout_marginBottom="5dp">
+
+        <Button style="@style/GlassCharKey" android:text="ط" />
+        <Button style="@style/GlassCharKey" android:text="ك" />
+        <Button style="@style/GlassCharKey" android:text="م" />
+        <Button style="@style/GlassCharKey" android:text="ن" />
+        <Button style="@style/GlassCharKey" android:text="ت" />
+        <Button style="@style/GlassCharKey" android:text="ا" />
+        <Button style="@style/GlassCharKey" android:text="ل" />
+        <Button style="@style/GlassCharKey" android:text="ب" />
+        <Button style="@style/GlassCharKey" android:text="ي" />
+        <Button style="@style/GlassCharKey" android:text="س" />
+        <Button style="@style/GlassCharKey" android:text="ش" />
+    </LinearLayout>
+
+    <!-- الصف الثالث من الحروف العربية + المسح (ترتيب Gboard) -->
+    <LinearLayout
+        android:id="@+id/row_3"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:orientation="horizontal"
+        android:layout_marginBottom="5dp">
+
+        <Button style="@style/GlassCharKey" android:text="د" />
+        <Button style="@style/GlassCharKey" android:text="ظ" />
+        <Button style="@style/GlassCharKey" android:text="ز" />
+        <Button style="@style/GlassCharKey" android:text="و" />
+        <Button style="@style/GlassCharKey" android:text="ة" />
+        <Button style="@style/GlassCharKey" android:text="ى" />
+        <Button style="@style/GlassCharKey" android:text="ر" />
+        <Button style="@style/GlassCharKey" android:text="ؤ" />
+        <Button style="@style/GlassCharKey" android:text="ء" />
+        <Button style="@style/GlassCharKey" android:text="ذ" />
+
+        <Button
+            android:id="@+id/key_backspace"
+            style="@style/GlassSpecialKey"
+            android:layout_weight="1.35"
+            android:text="⌫" />
+    </LinearLayout>
+
+    <!-- الصف السفلي -->
+    <LinearLayout
+        android:id="@+id/bottom_row"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/key_symbols"
+            style="@style/GlassSpecialKey"
+            android:layout_weight="1.4"
+            android:text="؟٣٢١"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/key_emoji"
+            style="@style/GlassSpecialKey"
+            android:layout_weight="1.1"
+            android:text="☺" />
+
+        <Button
+            android:id="@+id/key_lang"
+            style="@style/GlassSpecialKey"
+            android:layout_weight="1.1"
+            android:text="🌐" />
+
+        <Button
+            android:id="@+id/key_space"
+            style="@style/GlassCharKey"
+            android:layout_weight="4.2"
+            android:text="العربية"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/key_dot"
+            style="@style/GlassSpecialKey"
+            android:layout_weight="1.1"
+            android:text="." />
+
+        <Button
+            android:id="@+id/key_enter"
+            style="@style/GlassSpecialKey"
+            android:layout_weight="1.4"
+            android:text="↵" />
+    </LinearLayout>
+
+</LinearLayout>

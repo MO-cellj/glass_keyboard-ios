@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- خلفية داكنة زجاجية بتدرج لوني -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:startColor="#1E293B"
+                android:centerColor="#0F172A"
+                android:endColor="#1D4ED8" />
+            <corners android:radius="28dp" />
+        </shape>
+    </item>
+
+    <!-- إطار زجاجي خفيف -->
+    <item android:inset="2dp">
+        <shape android:shape="rectangle">
+            <stroke
+                android:width="2dp"
+                android:color="#66FFFFFF" />
+            <corners android:radius="26dp" />
+        </shape>
+    </item>
+
+    <!-- صف أزرار كيبورد علوي -->
+    <item
+        android:top="34dp"
+        android:left="20dp"
+        android:right="20dp"
+        android:bottom="56dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#40FFFFFF" />
+            <corners android:radius="6dp" />
+        </shape>
+    </item>
+
+    <!-- زر مسافة زجاجي في الأسفل -->
+    <item
+        android:top="62dp"
+        android:left="26dp"
+        android:right="26dp"
+        android:bottom="24dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#66FFFFFF" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+
+</layer-list>

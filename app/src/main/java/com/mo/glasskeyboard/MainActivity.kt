@@ -1,5 +1,6 @@
 package com.mo.glasskeyboard
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
@@ -21,6 +22,12 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        val prefs = getSharedPreferences("glass_keyboard_prefs", Context.MODE_PRIVATE)
+        selectedTheme = prefs.getString("theme", "gboard") ?: "gboard"
+        isDarkMode = prefs.getBoolean("dark_mode", true)
+        glassAlpha = prefs.getInt("glass_alpha", 180)
+        blurRadius = prefs.getFloat("blur_radius", 12f)
+
         val tvStatus = findViewById<TextView>(R.id.tv_current_status)
         val btnEnable = findViewById<Button>(R.id.btn_enable_keyboard)
         val btnPick = findViewById<Button>(R.id.btn_pick_keyboard)
@@ -34,10 +41,20 @@ class MainActivity : AppCompatActivity() {
         val seekAlpha = findViewById<SeekBar>(R.id.seek_alpha)
         val seekBlur = findViewById<SeekBar>(R.id.seek_blur)
 
+        fun savePrefs() {
+            prefs.edit()
+                .putString("theme", selectedTheme)
+                .putBoolean("dark_mode", isDarkMode)
+                .putInt("glass_alpha", glassAlpha)
+                .putFloat("blur_radius", blurRadius)
+                .apply()
+        }
+
         fun updateStatus() {
             val modeText = if (isDarkMode) "Dark" else "Light"
             val alphaPercent = ((glassAlpha / 255f) * 100).toInt()
             tvStatus.text = "الثيم: ${selectedTheme.uppercase()} ($modeText) | الشفافية: $alphaPercent% | البلور: ${blurRadius.toInt()}"
+            savePrefs()
         }
 
         updateStatus()
